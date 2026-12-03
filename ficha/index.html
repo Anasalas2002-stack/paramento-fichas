@@ -88,6 +88,10 @@ dd{text-align:right;font-variant-numeric:lining-nums}
 .contacto p{margin:0;font-size:21px;line-height:1.45;max-width:40ch}
 .contacto .links{font-family:var(--geo);font-size:14.5px;display:flex;flex-direction:column;gap:8px;padding-top:6px}
 .contacto .links a{color:var(--terracota)}
+.wa{display:inline-flex;align-items:center;gap:10px;background:var(--terracota);color:var(--papel)!important;text-decoration:none;font-family:var(--geo);font-size:15px;padding:12px 18px;margin-top:14px;border-radius:2px}
+.wa:hover{background:var(--terracota-osc)}
+.wa svg{width:18px;height:18px;flex:none}
+.contacto .wa{margin-top:0;align-self:flex-start}
 footer{margin-top:44px;font-family:var(--geo);font-size:11.5px;color:var(--tinta-suave);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
 .vacio{padding:80px 0;text-align:center;color:var(--tinta-suave)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -124,6 +128,10 @@ function render(){
   $("#ref").textContent=`ref. ${r.codigo.toLowerCase()} · ${r.estado.toLowerCase()}`;
   fotos=r.fotos.map(f=>/^https?:/.test(f)?f:`../fotos/${r.codigo}/${f}`);caps=r.fotos.map((f,k)=>r.leyendas?.[k]||ESPACIOS[k]||"");i=0;
   const ig="https://www.instagram.com/paramentoinmobiliaria.bog/";
+  const tel=String(window.PARAMENTO_WHATSAPP||"").replace(/\D/g,"");
+  const msg=`Hola, me interesa ${r.tipo.toLowerCase()} en ${r.operacion.toLowerCase()} en ${r.barrio} (ref. ${r.codigo}). ¿Me pueden dar más información?\n${location.href}`;
+  const wa=tel?`https://wa.me/${tel}?text=${encodeURIComponent(msg)}`:"";
+  const waIco='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
   const maps="https://www.google.com/maps/search/"+encodeURIComponent(`${r.barrio}, Bogotá`);
   const notas=[...(r.notas||[])];
   if(r.caracteristicas.some(c=>/originalmente/i.test(c)))notas.unshift("originalmente eran 3 alcobas, se puede recuperar la tercera");
@@ -145,6 +153,7 @@ function render(){
       <div class="lbl">${venta?"precio de venta":"canon mensual"}</div>
       <div class="n">${cop(precio)}</div>
       <div class="s">${venta?cop(precio/r.m2)+" el m²":"más administración"}${r.administracion_millones!=null?" · admón. "+cop(r.administracion_millones*1e6):""}</div>
+      ${wa?`<a class="wa" href="${wa}" target="_blank" rel="noopener">${waIco}Escríbenos por WhatsApp</a>`:""}
     </div>
   </section>
   <section class="gal" aria-label="Fotos">
@@ -165,8 +174,8 @@ function render(){
     <div><h2>ficha técnica</h2>${grupos.map(([g,fs])=>`<h3 class="grp">${g}</h3><dl>${fs.filter(f=>f[1]!=null&&f[1]!=="").map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`).join("")}</div>
   </section>
   <section class="contacto">
-    <p>Si quieres conocerlo, escríbenos por Instagram con la referencia <em>${esc(r.codigo)}</em>. Las visitas las hacemos nosotros, en persona.</p>
-    <div class="links"><a href="${ig}" target="_blank" rel="noopener">@paramentoinmobiliaria.bog ↗</a><a href="${maps}" target="_blank" rel="noopener">ver ${esc(r.barrio)} en el mapa ↗</a></div>
+    <p>Si quieres conocerlo, escríbenos por WhatsApp o por Instagram con la referencia <em>${esc(r.codigo)}</em>. Las visitas las hacemos nosotros, en persona.</p>
+    <div class="links">${wa?`<a class="wa" href="${wa}" target="_blank" rel="noopener">${waIco}WhatsApp</a>`:""}<a href="${ig}" target="_blank" rel="noopener">@paramentoinmobiliaria.bog ↗</a><a href="${maps}" target="_blank" rel="noopener">ver ${esc(r.barrio)} en el mapa ↗</a></div>
   </section>
   <footer><span>paramento · real estate advisory · bogotá</span><span>ficha ${esc(r.codigo.toLowerCase())}, hecha desde el inventario</span></footer>`;
   $(".stage .p").onclick=()=>show(i-1);$(".stage .x").onclick=()=>show(i+1);
