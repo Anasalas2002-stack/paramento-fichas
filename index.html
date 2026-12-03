@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fichas · Paramento</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<style>
+:root{--terracota:#7a2e1e;--papel:#fbf6ef;--tinta:#2b1a13;--suave:#6d5246;--linea:#e6d6c4}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:"Newsreader",Georgia,serif;font-size:18px}
+.page{max-width:900px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 48px}
+header{border-bottom:1px solid var(--tinta);padding-bottom:10px;font-family:"Comfortaa",sans-serif;font-weight:300;font-size:34px;color:var(--terracota)}
+a.row{display:grid;grid-template-columns:120px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea);color:inherit;text-decoration:none}
+a.row img{width:120px;aspect-ratio:4/3;object-fit:cover}
+.k{font-style:italic;color:var(--terracota)} .p{white-space:nowrap}
+@media (max-width:560px){a.row{grid-template-columns:90px 1fr}a.row img{width:90px}.p{grid-column:2}}
+</style></head><body><div class="page"><header>paramento</header><main id="l"></main></div>
+<script src="config.js"></script>
+<script>
+const cop=n=>"$"+Math.round(n).toLocaleString("es-CO");
+(async()=>{const local=await fetch("inventario.json").then(r=>r.json()).catch(()=>[]);let hoja=[];if(window.PARAMENTO_HOJA){try{hoja=(await fetch(window.PARAMENTO_HOJA).then(r=>r.json())).inmuebles||[]}catch(e){}}
+const rows=[...hoja,...local.filter(l=>!hoja.some(h=>h.codigo===l.codigo))];const foto=r=>{const f=(r.fotos||[])[0]||(local.find(l=>l.codigo===r.codigo)||{fotos:[]}).fotos[0];return !f?"":/^https?:/.test(f)?f:`fotos/${r.codigo}/${f}`};document.getElementById("l").innerHTML=rows.filter(r=>r.estado==="Disponible").map(r=>`<a class="row" href="ficha/?${r.codigo}"><img src="${foto(r)}" alt=""><div><div class="k">${r.operacion}, ${r.barrio}</div>${r.tipo} de ${r.m2} m²</div><div class="p">${cop((r.operacion==="Venta"?r.precio_venta_millones:r.canon_mensual_millones)*1e6)}</div></a>`).join("")})();
+</script></body></html>
