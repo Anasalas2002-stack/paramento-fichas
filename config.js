@@ -2,5 +2,9 @@
 // Si deja de responder, las fichas salen de inventario.json.
 window.PARAMENTO_HOJA = "https://script.google.com/macros/s/AKfycbzC6Nhc30r0djxQJLRAgIeJNNTMsIkwIAbedlIzSd82YH_iZeUZzMJKWifkfXTg49LEsA/exec";
 
-// Número de WhatsApp para el botón de las fichas (con indicativo de país, sin + ni espacios).
-window.PARAMENTO_WHATSAPP = "573205093732";
+// Botón de WhatsApp de las fichas.
+// Link oficial de Paramento (abre el chat sin mensaje prellenado):
+window.PARAMENTO_WHATSAPP_LINK = "https://wa.me/message/N7OIVEXO4KBSA1";
+// Para que el mensaje llegue prellenado con el código del inmueble, borra la línea de arriba
+// y pon aquí el número (con 57 adelante, sin + ni espacios):
+window.PARAMENTO_WHATSAPP = "";
